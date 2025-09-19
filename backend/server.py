@@ -25,13 +25,26 @@ api_router = APIRouter(prefix="/api")
 
 
 # Define Models
-class StatusCheck(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+class WipeLog(BaseModel):
+    id: int
+    device_path: str
+    device_size_bytes: int
+    device_size_gb: float
+    start_time: str
+    end_time: Optional[str]
+    status: str
+    passes_completed: int
+    error_message: Optional[str]
+    operator: str
+    created_at: str
+    duration_minutes: Optional[float]
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class WipeLogSummary(BaseModel):
+    total_wipes: int
+    successful_wipes: int
+    failed_wipes: int
+    in_progress_wipes: int
+    total_data_wiped_gb: float
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
